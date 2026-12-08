@@ -1,0 +1,6 @@
+<article>
+  <h2>{{ vivienda.titulo }}</h2>
+  <p>{{ vivienda.ciudad }}</p>
+  <p>{{ vivienda.precioPorNoche }} € por noche</p>
+  <a [routerLink]="['/viviendas', vivienda.id]">Ver detalle</a>
+</article>
