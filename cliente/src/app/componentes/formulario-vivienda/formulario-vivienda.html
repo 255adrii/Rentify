@@ -1,0 +1,12 @@
+<form [formGroup]="formulario" (ngSubmit)="guardar()">
+  <label for="titulo">Título</label>
+  <input id="titulo" type="text" formControlName="titulo">
+
+  <label for="ciudad">Ciudad</label>
+  <input id="ciudad" type="text" formControlName="ciudad">
+
+  <label for="precio">Precio por noche</label>
+  <input id="precio" type="number" step="0.01" formControlName="precioPorNoche">
+
+  <button type="submit" [disabled]="formulario.invalid">Guardar</button>
+</form>

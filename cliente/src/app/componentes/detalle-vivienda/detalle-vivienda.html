@@ -1,1 +1,9 @@
-<h2>Detalle de vivienda</h2>
+@if (vivienda) {
+  <h2>{{ vivienda.titulo }}</h2>
+  <p>{{ vivienda.ciudad }}</p>
+  <p>{{ vivienda.precioPorNoche }} € por noche</p>
+} @else {
+  <p>Vivienda no encontrada.</p>
+}
+
+<a routerLink="/">Volver al catálogo</a>

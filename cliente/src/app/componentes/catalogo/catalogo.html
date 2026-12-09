@@ -1,1 +1,4 @@
-<p>catalogo works!</p>
+<a routerLink="/viviendas/nueva">Añadir vivienda</a>
+@for (vivienda of viviendas; track vivienda.id) {
+  <app-ficha-vivienda [vivienda]="vivienda"></app-ficha-vivienda>
+}
