@@ -1,3 +1,5 @@
+<h2>{{ idEdicion === null ? 'Añadir vivienda' : 'Editar vivienda' }}</h2>
+
 <form [formGroup]="formulario" (ngSubmit)="guardar()">
   <label for="titulo">Título</label>
   <input id="titulo" type="text" formControlName="titulo">

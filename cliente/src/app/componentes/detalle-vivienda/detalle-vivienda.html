@@ -2,6 +2,7 @@
   <h2>{{ vivienda.titulo }}</h2>
   <p>{{ vivienda.ciudad }}</p>
   <p>{{ vivienda.precioPorNoche }} € por noche</p>
+  <a [routerLink]="['/viviendas', vivienda.id, 'editar']">Editar vivienda</a>
 } @else {
   <p>Vivienda no encontrada.</p>
 }
