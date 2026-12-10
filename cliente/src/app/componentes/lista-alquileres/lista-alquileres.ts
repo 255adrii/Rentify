@@ -10,6 +10,7 @@ import { Criterios, Filtro } from '../filtro/filtro';
   selector: 'app-lista-alquileres',
   imports: [Filtro, RouterLink],
   templateUrl: './lista-alquileres.html',
+  styleUrl: './lista-alquileres.scss',
 })
 export class ListaAlquileres {
   private servicio = inject(AlquileresService);

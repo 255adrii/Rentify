@@ -2,11 +2,15 @@
   <article class="panel detalle">
     <p class="ciudad">{{ casa.ciudad }}</p>
     <h2>{{ casa.titulo }}</h2>
-    <p class="precio"><strong>{{ casa.precioPorNoche }} €</strong> por noche</p>
+    <p class="precio">
+      <strong>{{ casa.precioPorNoche }} €</strong> por noche
+    </p>
     @if (sesion.esAdmin()) {
       <div class="acciones">
         <a class="boton" [routerLink]="['/viviendas', casa.id, 'editar']">Editar vivienda</a>
-        <button class="boton-borrar" type="button" (click)="eliminar(casa.id)">Eliminar vivienda</button>
+        <button class="boton-borrar" type="button" (click)="eliminar(casa.id)">
+          Eliminar vivienda
+        </button>
       </div>
     }
   </article>

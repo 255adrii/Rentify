@@ -8,6 +8,7 @@ export interface Criterios {
 @Component({
   selector: 'app-filtro',
   templateUrl: './filtro.html',
+  styleUrl: './filtro.scss',
 })
 export class Filtro {
   @Input({ required: true }) opciones: { valor: string; etiqueta: string }[] = [];

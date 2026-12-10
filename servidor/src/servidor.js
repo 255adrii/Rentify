@@ -1,72 +1,54 @@
-import { createServer } from 'node:http';
-import * as viviendas from './controladores/viviendas.js';
-import * as alquileres from './controladores/alquileres.js';
-import * as usuarios from './controladores/usuarios.js';
-import { leerJson, ErrorApi } from './http.js';
+import express from 'express';
+import rutasViviendas from './rutas/rutasViviendas.js';
+import rutasAlquileres from './rutas/rutasAlquileres.js';
+import rutasUsuarios from './rutas/rutasUsuarios.js';
+import { login, registrar } from './controladores/usuarios.js';
+import { ErrorApi } from './http.js';
 
-const controladores = { viviendas, alquileres, usuarios };
+const app = express();
+app.enable('strict routing');
+app.enable('case sensitive routing');
+app.use(
+  express.json({
+    limit: '32kb',
+    type: (req) => req.method === 'POST' || req.method === 'PUT',
+  }),
+);
+
+app.use((req, res, next) => {
+  if ((req.method === 'POST' || req.method === 'PUT') && (!req.body || Array.isArray(req.body))) {
+    return res.status(400).json({ mensaje: 'Se esperaba un objeto JSON.' });
+  }
+  next();
+});
+
+app.post('/api/registro', registrar);
+app.post('/api/login', login);
 
 // Cada recurso tiene una URL de colección y otra para un registro concreto.
-function resolver(metodo, url, datos) {
-  if (metodo === 'POST' && url.pathname === '/api/login') return usuarios.login(datos);
-  if (metodo === 'POST' && url.pathname === '/api/registro') {
-    return usuarios.crear({ ...datos, rol: 'normal' });
-  }
+app.use('/api/viviendas', rutasViviendas);
+app.use('/api/alquileres', rutasAlquileres);
+app.use('/api/usuarios', rutasUsuarios);
 
-  const partes = url.pathname.split('/');
-  const recurso = partes[2];
-  if (partes[1] !== 'api' || !Object.hasOwn(controladores, recurso) || partes.length > 4) {
-    throw new ErrorApi(404, 'Ruta no encontrada.');
-  }
-  const textoId = partes[3];
-  if (textoId !== undefined && !/^[1-9]\d*$/.test(textoId)) {
-    throw new ErrorApi(404, 'Identificador no válido.');
-  }
-  const id = textoId === undefined ? null : Number(textoId);
-  const controlador = controladores[recurso];
+app.use((req, res) => res.status(404).json({ mensaje: 'Ruta no encontrada.' }));
 
-  if (metodo === 'GET') {
-    if (id !== null) return controlador.obtener(id);
-    if (recurso === 'alquileres') return alquileres.listar(url.searchParams.get('usuarioId'));
-    return controlador.listar();
+app.use((error, req, res, next) => {
+  if (error instanceof ErrorApi) return res.status(error.estado).json({ mensaje: error.message });
+  // SQLite devuelve este código al borrar un registro que aún tiene alquileres.
+  if (error.errcode === 787) {
+    return res.status(409).json({ mensaje: 'Elimina antes los alquileres asociados.' });
   }
-  if (metodo === 'POST' && id === null) {
-    return controlador.crear(datos);
+  if (error.type === 'entity.too.large') {
+    return res.status(413).json({ mensaje: 'Los datos enviados son demasiado grandes.' });
   }
-  if (metodo === 'PUT' && id !== null) {
-    return controlador.editar(id, datos);
+  // Tanto un JSON mal formado como un valor que no sea un objeto reciben el mismo mensaje.
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({ mensaje: 'Se esperaba un objeto JSON.' });
   }
-  if (metodo === 'DELETE' && id !== null) {
-    controlador.eliminar(id);
-    return;
-  }
-  throw new ErrorApi(405, 'Método no permitido para esta ruta.');
-}
-
-const servidor = createServer(async (peticion, respuesta) => {
-  respuesta.setHeader('Content-Type', 'application/json; charset=utf-8');
-  try {
-    const metodo = peticion.method;
-    const url = new URL(peticion.url, 'http://localhost');
-    const datos = metodo === 'POST' || metodo === 'PUT' ? await leerJson(peticion) : {};
-    const resultado = resolver(metodo, url, datos);
-    if (metodo === 'DELETE') respuesta.statusCode = 204;
-    else if (metodo === 'POST' && url.pathname !== '/api/login') respuesta.statusCode = 201;
-    respuesta.end(JSON.stringify(resultado));
-  } catch (error) {
-    // SQLite devuelve este código al borrar un registro que aún tiene alquileres.
-    if (error.errcode === 787) {
-      respuesta.statusCode = 409;
-      respuesta.end(JSON.stringify({ mensaje: 'Elimina antes los alquileres asociados.' }));
-      return;
-    }
-    respuesta.statusCode = error.estado ?? 500;
-    const mensaje = error.estado ? error.message : 'Error interno de la API.';
-    respuesta.end(JSON.stringify({ mensaje }));
-  }
+  res.status(500).json({ mensaje: 'Error interno de la API.' });
 });
 
 const puerto = Number(process.env.PORT || 3000);
-servidor.listen(puerto, '127.0.0.1', () => {
+const servidor = app.listen(puerto, '127.0.0.1', () => {
   console.log('Rentify API en http://127.0.0.1:' + servidor.address().port);
 });

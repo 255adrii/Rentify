@@ -10,7 +10,9 @@ describe('Formulario de vivienda', () => {
       imports: [FormularioVivienda],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
-    const componente = TestBed.createComponent(FormularioVivienda).componentInstance;
+    const vista = TestBed.createComponent(FormularioVivienda);
+    vista.detectChanges();
+    const componente = vista.componentInstance;
     const http = TestBed.inject(HttpTestingController);
     componente.guardar();
     http.expectNone('/api/viviendas');

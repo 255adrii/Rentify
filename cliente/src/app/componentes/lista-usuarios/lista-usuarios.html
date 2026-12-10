@@ -25,7 +25,9 @@
             <div class="acciones">
               <a [routerLink]="['/admin/usuarios', usuario.id, 'editar']">Editar</a>
               @if (usuario.id !== sesion.usuario()?.id) {
-                <button class="boton-borrar" type="button" (click)="eliminar(usuario.id)">Eliminar</button>
+                <button class="boton-borrar" type="button" (click)="eliminar(usuario.id)">
+                  Eliminar
+                </button>
               }
             </div>
           </td>

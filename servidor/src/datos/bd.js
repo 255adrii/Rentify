@@ -39,7 +39,10 @@ if (!bd.prepare("SELECT name FROM sqlite_master WHERE name = 'usuarios'").get())
       ('Apartamento en Móstoles', 'Móstoles', 95);
   `);
   bd.prepare('INSERT INTO usuarios (nombre, email, clave, rol) VALUES (?, ?, ?, ?)').run(
-    'Administración', 'admin@rentify.local', guardarClave('RentifyDemo1'), 'admin'
+    'Administración',
+    'admin@rentify.local',
+    guardarClave('RentifyDemo1'),
+    'admin',
   );
   bd.exec('COMMIT');
 }

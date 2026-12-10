@@ -24,11 +24,14 @@ body {
   font: 1rem/1.5 var(--sans);
 }
 
-h2, h3, p {
+h2,
+h3,
+p {
   margin: 0;
 }
 
-h2, h3 {
+h2,
+h3 {
   font-family: var(--serif);
   font-weight: normal;
   line-height: 1.12;
@@ -54,17 +57,23 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-a:focus-visible, button:focus-visible, input:focus-visible,
-select:focus-visible, .tabla-scroll:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.tabla-scroll:focus-visible {
   outline: 3px solid #34715a;
   outline-offset: 3px;
 }
 
-button, input, select {
+button,
+input,
+select {
   font: inherit;
 }
 
-button, .boton {
+button,
+.boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -79,7 +88,8 @@ button, .boton {
   cursor: pointer;
 }
 
-button:hover, .boton:hover {
+button:hover,
+.boton:hover {
   background: var(--terracota-oscuro);
 }
 
@@ -90,7 +100,8 @@ button:disabled {
   cursor: default;
 }
 
-.boton-secundario, .boton-borrar {
+.boton-secundario,
+.boton-borrar {
   border-color: var(--borde);
   background: white;
   color: var(--tinta);
@@ -108,34 +119,12 @@ button:disabled {
   background: #fff1ec;
 }
 
-.menu, .acciones, .titulo-pagina {
+.acciones,
+.titulo-pagina {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
-}
-
-.menu {
-  gap: 0.25rem;
-}
-
-.menu a {
-  padding: 0.45rem 0.65rem;
-  border-radius: 0.35rem;
-  color: var(--tinta);
-  font-size: 0.93rem;
-  text-decoration: none;
-}
-
-.menu a:hover, .menu .activo {
-  background: var(--salvia);
-  text-decoration: underline;
-}
-
-.menu button {
-  min-height: 2.4rem;
-  margin-left: 0.4rem;
-  font-size: 0.9rem;
 }
 
 .titulo-pagina {
@@ -147,13 +136,16 @@ button:disabled {
   margin: 0;
 }
 
-.panel, .tarjeta, .tabla-scroll {
+.panel,
+.tarjeta,
+.tabla-scroll {
   background: white;
   border: 1px solid var(--borde);
   border-radius: 0.8rem;
 }
 
-.panel, .tarjeta {
+.panel,
+.tarjeta {
   padding: 1.6rem;
 }
 
@@ -183,7 +175,8 @@ button:disabled {
   margin-top: 1.25rem;
 }
 
-.campo, .filtros label {
+.campo,
+.filtros label {
   display: grid;
   gap: 0.4rem;
   color: var(--tinta);
@@ -191,7 +184,8 @@ button:disabled {
   font-weight: 600;
 }
 
-input, select {
+input,
+select {
   width: 100%;
   min-width: 0;
   min-height: 2.85rem;
@@ -212,11 +206,13 @@ input, select {
   justify-self: start;
 }
 
-.formulario p, [role='alert'] {
+.formulario p,
+[role='alert'] {
   color: #8e3223;
 }
 
-[role='alert'], .aviso {
+[role='alert'],
+.aviso {
   padding: 0.85rem 1rem;
   margin: 1rem 0;
   border-left: 3px solid var(--terracota);
@@ -248,7 +244,8 @@ input, select {
   background: white;
 }
 
-.acceso-intro, .acceso-campos {
+.acceso-intro,
+.acceso-campos {
   padding: 3rem;
 }
 
@@ -271,20 +268,6 @@ input, select {
 
 .acceso-intro a {
   margin-top: 0.35rem;
-}
-
-.acceso-campos button {
-  width: 100%;
-}
-
-.filtros {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
-  border-radius: 0.65rem;
-  background: var(--salvia);
 }
 
 .enlaces-panel {
@@ -311,23 +294,6 @@ input, select {
   background: var(--salvia);
 }
 
-.lista-carrito {
-  display: grid;
-  gap: 1rem;
-}
-
-.lista-carrito .tarjeta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-}
-
-.lista-carrito .precio {
-  margin-top: 0.5rem;
-}
-
 /* En móvil se desplaza únicamente la tabla si sus columnas necesitan más espacio. */
 .tabla-scroll {
   overflow-x: auto;
@@ -339,7 +305,8 @@ table {
   text-align: left;
 }
 
-th, td {
+th,
+td {
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--borde);
 }
@@ -362,7 +329,7 @@ td .acciones {
     font-size: 2.35rem;
   }
 
-  .acceso, .filtros {
+  .acceso {
     grid-template-columns: 1fr;
   }
 
@@ -370,19 +337,14 @@ td .acciones {
     margin: 0 auto;
   }
 
-  .acceso-intro, .acceso-campos, .panel, .tarjeta {
+  .acceso-intro,
+  .acceso-campos,
+  .panel,
+  .tarjeta {
     padding: 1.25rem;
   }
 
   .acceso-intro {
     border-radius: 1rem 1rem 0 0;
-  }
-
-  .menu {
-    gap: 0.1rem;
-  }
-
-  .menu button {
-    margin-left: 0;
   }
 }

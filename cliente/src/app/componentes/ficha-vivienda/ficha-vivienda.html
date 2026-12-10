@@ -1,11 +1,15 @@
 <article class="tarjeta">
   <p class="ciudad">{{ vivienda.ciudad }}</p>
   <h3>{{ vivienda.titulo }}</h3>
-  <p class="precio"><strong>{{ vivienda.precioPorNoche }} €</strong> por noche</p>
+  <p class="precio">
+    <strong>{{ vivienda.precioPorNoche }} €</strong> por noche
+  </p>
   <div class="acciones">
     <a [routerLink]="['/viviendas', vivienda.id]">Ver detalle</a>
     @if (carrito.ids().includes(vivienda.id)) {
-      <button class="boton-secundario" type="button" (click)="carrito.quitar(vivienda.id)">Quitar del carrito</button>
+      <button class="boton-secundario" type="button" (click)="carrito.quitar(vivienda.id)">
+        Quitar del carrito
+      </button>
     } @else {
       <button type="button" (click)="carrito.agregar(vivienda.id)">Añadir al carrito</button>
     }

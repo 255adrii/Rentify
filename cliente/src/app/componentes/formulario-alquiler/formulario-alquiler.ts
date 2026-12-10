@@ -14,6 +14,7 @@ import { mensajeError } from '../../servicios/mensaje-error';
   selector: 'app-formulario-alquiler',
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './formulario-alquiler.html',
+  styleUrl: './formulario-alquiler.scss',
 })
 export class FormularioAlquiler {
   private alquileres = inject(AlquileresService);
@@ -23,7 +24,7 @@ export class FormularioAlquiler {
   private ruta = inject(ActivatedRoute);
   private router = inject(Router);
   sesion = inject(SesionService);
-  idEdicion = this.ruta.snapshot.paramMap.get('id');
+  idEdicion: string | null = null;
   viviendas = signal<Vivienda[] | null>(null);
   usuarios = signal<Usuario[] | null>(null);
   listo = signal(false);
@@ -49,22 +50,30 @@ export class FormularioAlquiler {
       this.usuarios.set([usuario]);
     }
 
-    if (this.idEdicion === null) {
-      this.formulario.controls.usuarioId.setValue(usuario.id);
-      this.listo.set(true);
-      return;
-    }
+    this.formulario.controls.usuarioId.setValue(usuario.id);
+    this.ruta.paramMap.subscribe((params) => this.cargarAlquiler(params.get('id'), usuario.id));
+    this.ruta.queryParamMap.subscribe(() => this.seleccionarViviendaDelCarrito());
+  }
 
-    this.alquileres.obtener(Number(this.idEdicion)).subscribe({
+  private cargarAlquiler(id: string | null, usuarioId: number) {
+    this.idEdicion = id;
+    this.error.set('');
+    this.listo.set(id === null);
+    if (id === null) return;
+
+    this.alquileres.obtener(Number(id)).subscribe({
       next: (alquiler) => {
-        if (!this.sesion.esAdmin() && alquiler.usuarioId !== usuario.id) {
+        if (id !== this.idEdicion) return;
+        if (!this.sesion.esAdmin() && alquiler.usuarioId !== usuarioId) {
           this.error.set('Solo puedes editar tus alquileres.');
           return;
         }
         this.formulario.patchValue(alquiler);
         this.listo.set(true);
       },
-      error: (fallo) => this.error.set(mensajeError(fallo)),
+      error: (fallo) => {
+        if (id === this.idEdicion) this.error.set(mensajeError(fallo));
+      },
     });
   }
 
@@ -72,13 +81,17 @@ export class FormularioAlquiler {
     this.casas.listar().subscribe({
       next: (viviendas) => {
         this.viviendas.set(viviendas);
-        const idCarrito = Number(this.ruta.snapshot.queryParamMap.get('vivienda'));
-        if (this.idEdicion === null && viviendas.some((casa) => casa.id === idCarrito)) {
-          this.formulario.controls.viviendaId.setValue(idCarrito);
-        }
+        this.seleccionarViviendaDelCarrito();
       },
       error: (fallo) => this.error.set(mensajeError(fallo)),
     });
+  }
+
+  private seleccionarViviendaDelCarrito() {
+    if (this.idEdicion !== null) return;
+    const id = Number(this.ruta.snapshot.queryParamMap.get('vivienda'));
+    const vivienda = this.viviendas()?.find((casa) => casa.id === id);
+    this.formulario.controls.viviendaId.setValue(vivienda?.id ?? 0);
   }
 
   guardar() {

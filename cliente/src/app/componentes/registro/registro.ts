@@ -9,6 +9,7 @@ import { mensajeError } from '../../servicios/mensaje-error';
   selector: 'app-registro',
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './registro.html',
+  styleUrl: './registro.scss',
 })
 export class Registro {
   private usuarios = inject(UsuariosService);

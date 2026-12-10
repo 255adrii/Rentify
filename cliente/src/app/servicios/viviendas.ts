@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { Vivienda } from '../modelos/vivienda';
 
 @Injectable({ providedIn: 'root' })
@@ -7,23 +8,23 @@ export class ViviendasService {
   private http = inject(HttpClient);
   private url = '/api/viviendas';
 
-  listar() {
+  listar(): Observable<Vivienda[]> {
     return this.http.get<Vivienda[]>(this.url);
   }
 
-  obtener(id: number) {
+  obtener(id: number): Observable<Vivienda> {
     return this.http.get<Vivienda>(this.url + '/' + id);
   }
 
-  crear(datos: Omit<Vivienda, 'id'>) {
+  crear(datos: Omit<Vivienda, 'id'>): Observable<Vivienda> {
     return this.http.post<Vivienda>(this.url, datos);
   }
 
-  editar(id: number, datos: Omit<Vivienda, 'id'>) {
+  editar(id: number, datos: Omit<Vivienda, 'id'>): Observable<Vivienda> {
     return this.http.put<Vivienda>(this.url + '/' + id, datos);
   }
 
-  eliminar(id: number) {
+  eliminar(id: number): Observable<void> {
     return this.http.delete<void>(this.url + '/' + id);
   }
 }

@@ -1,0 +1,36 @@
+.menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.menu a {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.35rem;
+  color: var(--tinta);
+  font-size: 0.93rem;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu .activo {
+  background: var(--salvia);
+  text-decoration: underline;
+}
+
+.menu button {
+  min-height: 2.4rem;
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .menu {
+    gap: 0.1rem;
+  }
+
+  .menu button {
+    margin-left: 0;
+  }
+}

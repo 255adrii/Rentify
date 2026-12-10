@@ -9,12 +9,15 @@ import { mensajeError } from '../../servicios/mensaje-error';
   selector: 'app-carrito',
   imports: [RouterLink],
   templateUrl: './carrito.html',
+  styleUrl: './carrito.scss',
 })
 export class Carrito {
   carrito = inject(CarritoService);
   private servicio = inject(ViviendasService);
   private viviendas = signal<Vivienda[] | null>(null);
-  seleccionadas = computed(() => this.viviendas()?.filter((casa) => this.carrito.ids().includes(casa.id)));
+  seleccionadas = computed(() =>
+    this.viviendas()?.filter((casa) => this.carrito.ids().includes(casa.id)),
+  );
   error = signal('');
 
   ngOnInit() {

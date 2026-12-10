@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { DetalleVivienda } from './detalle-vivienda';
 
@@ -9,7 +9,7 @@ describe('Detalle de vivienda', () => {
   it('lee el id de la URL y muestra el resultado de la API', async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([{ path: 'viviendas/:id', component: DetalleVivienda }], withComponentInputBinding()),
+        provideRouter([{ path: 'viviendas/:id', component: DetalleVivienda }]),
         provideHttpClient(),
         provideHttpClientTesting(),
       ],

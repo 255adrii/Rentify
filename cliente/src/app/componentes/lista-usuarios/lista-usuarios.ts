@@ -9,6 +9,7 @@ import { mensajeError } from '../../servicios/mensaje-error';
   selector: 'app-lista-usuarios',
   imports: [RouterLink],
   templateUrl: './lista-usuarios.html',
+  styleUrl: './lista-usuarios.scss',
 })
 export class ListaUsuarios {
   private servicio = inject(UsuariosService);

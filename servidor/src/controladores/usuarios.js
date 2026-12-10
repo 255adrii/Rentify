@@ -2,9 +2,15 @@ import * as usuarios from '../datos/usuarios.js';
 import { coincideClave, guardarClave } from '../datos/contrasenas.js';
 import { ErrorApi, exigirRegistro } from '../http.js';
 
-export const listar = usuarios.listar;
+export function listar(req, res) {
+  res.json(usuarios.listar());
+}
 
-export function obtener(id) {
+export function obtener(req, res) {
+  res.json(buscarRegistro(Number(req.params.id)));
+}
+
+function buscarRegistro(id) {
   return exigirRegistro(usuarios.buscar(id), 'Usuario no encontrado.');
 }
 
@@ -23,7 +29,7 @@ function comprobarRol(rol) {
   if (rol !== 'normal' && rol !== 'admin') throw new ErrorApi(400, 'Perfil desconocido.');
 }
 
-export function crear(datos) {
+function crearCuenta(datos) {
   const rol = datos.rol === undefined ? 'normal' : datos.rol;
   const { nombre, email } = datosPersonales(datos);
   comprobarRol(rol);
@@ -33,13 +39,14 @@ export function crear(datos) {
   return usuarios.crear(nombre, email, guardarClave(datos.clave), rol);
 }
 
-export function login(datos) {
+export function login(req, res) {
+  const datos = req.body;
   const email = typeof datos.email === 'string' ? datos.email.trim().toLowerCase() : '';
   const usuario = usuarios.porEmail(email);
   if (!usuario || typeof datos.clave !== 'string' || !coincideClave(datos.clave, usuario.clave)) {
     throw new ErrorApi(401, 'El correo o la contraseña son incorrectos.');
   }
-  return obtener(usuario.id);
+  res.json(buscarRegistro(usuario.id));
 }
 
 function conservarAdministrador(usuario) {
@@ -48,16 +55,29 @@ function conservarAdministrador(usuario) {
   }
 }
 
-export function editar(id, datos) {
-  const usuario = obtener(id);
+export function editar(req, res) {
+  const id = Number(req.params.id);
+  const datos = req.body;
+  const usuario = buscarRegistro(id);
   const { nombre, email } = datosPersonales(datos, id);
   const rol = datos.rol ?? usuario.rol;
   comprobarRol(rol);
   if (rol !== usuario.rol) conservarAdministrador(usuario);
-  return usuarios.editar(id, nombre, email, rol);
+  res.json(usuarios.editar(id, nombre, email, rol));
 }
 
-export function eliminar(id) {
-  conservarAdministrador(obtener(id));
+export function eliminar(req, res) {
+  const id = Number(req.params.id);
+  conservarAdministrador(buscarRegistro(id));
   usuarios.eliminar(id);
+  res.status(204).end();
+}
+
+export function crear(req, res) {
+  res.status(201).json(crearCuenta(req.body));
+}
+
+export function registrar(req, res) {
+  const usuario = crearCuenta({ ...req.body, rol: 'normal' });
+  res.status(201).json(usuario);
 }

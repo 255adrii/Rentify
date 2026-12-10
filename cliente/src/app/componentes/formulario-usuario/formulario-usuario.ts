@@ -11,6 +11,7 @@ import { mensajeError } from '../../servicios/mensaje-error';
   selector: 'app-formulario-usuario',
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './formulario-usuario.html',
+  styleUrl: './formulario-usuario.scss',
 })
 export class FormularioUsuario {
   private servicio = inject(UsuariosService);
@@ -35,19 +36,36 @@ export class FormularioUsuario {
   }
 
   ngOnInit() {
-    const id = this.miPerfil ? this.sesion.usuario()?.id : this.ruta.snapshot.paramMap.get('id');
-    if (id == null) {
-      this.listo.set(!this.miPerfil);
+    if (this.miPerfil) {
+      const usuario = this.sesion.usuario();
+      if (usuario) this.cargarUsuario(usuario.id);
       return;
     }
-    this.id = Number(id);
+    this.ruta.paramMap.subscribe((params) => {
+      const id = params.get('id');
+      this.cargarUsuario(id === null ? null : Number(id));
+    });
+  }
+
+  private cargarUsuario(id: number | null) {
+    this.id = id;
+    this.error.set('');
+    this.listo.set(id === null);
+    if (id === null) return;
+    if (!Number.isInteger(id) || id < 1) {
+      this.error.set('Usuario no encontrado.');
+      return;
+    }
     this.formulario.controls.clave.disable();
-    this.servicio.obtener(this.id).subscribe({
+    this.servicio.obtener(id).subscribe({
       next: (usuario) => {
+        if (this.id !== id) return;
         this.formulario.patchValue(usuario);
         this.listo.set(true);
       },
-      error: (fallo) => this.error.set(mensajeError(fallo)),
+      error: (fallo) => {
+        if (this.id === id) this.error.set(mensajeError(fallo));
+      },
     });
   }
 

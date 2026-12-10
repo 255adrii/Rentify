@@ -1,10 +1,9 @@
 import { computed, Injectable, signal } from '@angular/core';
+import { leerSesion } from './almacenamiento-sesion';
 
 @Injectable({ providedIn: 'root' })
 export class CarritoService {
-  private seleccion = signal<number[]>(
-    JSON.parse(sessionStorage.getItem('rentify.carrito') ?? '[]'),
-  );
+  private seleccion = signal(leerSesion<number[]>('rentify.carrito', []));
   readonly ids = this.seleccion.asReadonly();
   readonly cantidad = computed(() => this.ids().length);
 

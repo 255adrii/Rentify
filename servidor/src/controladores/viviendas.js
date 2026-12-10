@@ -1,9 +1,15 @@
 import * as viviendas from '../datos/viviendas.js';
 import { ErrorApi, exigirRegistro } from '../http.js';
 
-export const listar = viviendas.listar;
+export function listar(req, res) {
+  res.json(viviendas.listar());
+}
 
-export function obtener(id) {
+export function obtener(req, res) {
+  res.json(buscarRegistro(Number(req.params.id)));
+}
+
+function buscarRegistro(id) {
   return exigirRegistro(viviendas.buscar(id), 'Vivienda no encontrada.');
 }
 
@@ -17,18 +23,23 @@ function datosVivienda(datos) {
   return { titulo, ciudad, precio };
 }
 
-export function crear(datos) {
+export function crear(req, res) {
+  const datos = req.body;
   const { titulo, ciudad, precio } = datosVivienda(datos);
-  return viviendas.crear(titulo, ciudad, precio);
+  res.status(201).json(viviendas.crear(titulo, ciudad, precio));
 }
 
-export function editar(id, datos) {
-  obtener(id);
+export function editar(req, res) {
+  const id = Number(req.params.id);
+  const datos = req.body;
+  buscarRegistro(id);
   const { titulo, ciudad, precio } = datosVivienda(datos);
-  return viviendas.editar(id, titulo, ciudad, precio);
+  res.json(viviendas.editar(id, titulo, ciudad, precio));
 }
 
-export function eliminar(id) {
-  obtener(id);
+export function eliminar(req, res) {
+  const id = Number(req.params.id);
+  buscarRegistro(id);
   viviendas.eliminar(id);
+  res.status(204).end();
 }

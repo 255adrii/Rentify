@@ -9,14 +9,19 @@ export function buscar(id) {
 }
 
 export function crear(titulo, ciudad, precio) {
-  const fila = bd.prepare('INSERT INTO viviendas (titulo, ciudad, precioPorNoche) VALUES (?, ?, ?)')
+  const fila = bd
+    .prepare('INSERT INTO viviendas (titulo, ciudad, precioPorNoche) VALUES (?, ?, ?)')
     .run(titulo, ciudad, precio);
   return buscar(fila.lastInsertRowid);
 }
 
 export function editar(id, titulo, ciudad, precio) {
-  bd.prepare('UPDATE viviendas SET titulo = ?, ciudad = ?, precioPorNoche = ? WHERE id = ?')
-    .run(titulo, ciudad, precio, id);
+  bd.prepare('UPDATE viviendas SET titulo = ?, ciudad = ?, precioPorNoche = ? WHERE id = ?').run(
+    titulo,
+    ciudad,
+    precio,
+    id,
+  );
   return buscar(id);
 }
 

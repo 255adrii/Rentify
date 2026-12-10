@@ -15,14 +15,19 @@ export function porEmail(email) {
 }
 
 export function crear(nombre, email, clave, rol) {
-  const fila = bd.prepare('INSERT INTO usuarios (nombre, email, clave, rol) VALUES (?, ?, ?, ?)')
+  const fila = bd
+    .prepare('INSERT INTO usuarios (nombre, email, clave, rol) VALUES (?, ?, ?, ?)')
     .run(nombre, email, clave, rol);
   return buscar(fila.lastInsertRowid);
 }
 
 export function editar(id, nombre, email, rol) {
-  bd.prepare('UPDATE usuarios SET nombre = ?, email = ?, rol = ? WHERE id = ?')
-    .run(nombre, email, rol, id);
+  bd.prepare('UPDATE usuarios SET nombre = ?, email = ?, rol = ? WHERE id = ?').run(
+    nombre,
+    email,
+    rol,
+    id,
+  );
   return buscar(id);
 }
 

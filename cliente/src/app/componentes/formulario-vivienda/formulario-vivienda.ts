@@ -13,8 +13,9 @@ import { mensajeError } from '../../servicios/mensaje-error';
 export class FormularioVivienda {
   private servicio = inject(ViviendasService);
   private router = inject(Router);
-  idEdicion = inject(ActivatedRoute).snapshot.paramMap.get('id');
-  listo = signal(this.idEdicion === null);
+  private ruta = inject(ActivatedRoute);
+  idEdicion: string | null = null;
+  listo = signal(false);
   enviando = signal(false);
   error = signal('');
   formulario = inject(FormBuilder).nonNullable.group({
@@ -24,13 +25,23 @@ export class FormularioVivienda {
   });
 
   ngOnInit() {
-    if (this.idEdicion !== null) {
-      this.servicio.obtener(Number(this.idEdicion)).subscribe({
+    this.ruta.paramMap.subscribe((params) => this.cargarVivienda(params.get('id')));
+  }
+
+  private cargarVivienda(id: string | null) {
+    this.idEdicion = id;
+    this.error.set('');
+    this.listo.set(id === null);
+    if (id !== null) {
+      this.servicio.obtener(Number(id)).subscribe({
         next: (casa) => {
+          if (id !== this.idEdicion) return;
           this.formulario.patchValue(casa);
           this.listo.set(true);
         },
-        error: (fallo) => this.error.set(mensajeError(fallo)),
+        error: (fallo) => {
+          if (id === this.idEdicion) this.error.set(mensajeError(fallo));
+        },
       });
     }
   }

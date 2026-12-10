@@ -10,19 +10,13 @@ export function exigirRegistro(registro, mensaje) {
   return registro;
 }
 
-export async function leerJson(peticion) {
-  const partes = [];
-  let longitud = 0;
-  for await (const parte of peticion) {
-    longitud += parte.length;
-    if (longitud > 32_768) throw new ErrorApi(413, 'Los datos enviados son demasiado grandes.');
-    partes.push(parte);
+export function comprobarId(req, res, next, id) {
+  if (!/^[1-9]\d*$/.test(id)) {
+    return res.status(404).json({ mensaje: 'Identificador no válido.' });
   }
-  try {
-    const datos = JSON.parse(Buffer.concat(partes).toString('utf8'));
-    if (datos && typeof datos === 'object' && !Array.isArray(datos)) return datos;
-  } catch {
-    // Tanto un JSON mal formado como un valor que no sea un objeto reciben el mismo mensaje.
-  }
-  throw new ErrorApi(400, 'Se esperaba un objeto JSON.');
+  next();
+}
+
+export function metodoNoPermitido(req, res) {
+  res.status(405).json({ mensaje: 'Método no permitido para esta ruta.' });
 }

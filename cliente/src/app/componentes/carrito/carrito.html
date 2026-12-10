@@ -8,11 +8,17 @@
         <div>
           <p class="ciudad">{{ casa.ciudad }}</p>
           <h3>{{ casa.titulo }}</h3>
-          <p class="precio"><strong>{{ casa.precioPorNoche }} €</strong> por noche</p>
+          <p class="precio">
+            <strong>{{ casa.precioPorNoche }} €</strong> por noche
+          </p>
         </div>
         <div class="acciones">
-          <a class="boton" routerLink="/alquileres/nuevo" [queryParams]="{ vivienda: casa.id }">Elegir fechas y contratar</a>
-          <button class="boton-secundario" (click)="carrito.quitar(casa.id)">Quitar del carrito</button>
+          <a class="boton" routerLink="/alquileres/nuevo" [queryParams]="{ vivienda: casa.id }"
+            >Elegir fechas y contratar</a
+          >
+          <button class="boton-secundario" (click)="carrito.quitar(casa.id)">
+            Quitar del carrito
+          </button>
         </div>
       </article>
     } @empty {

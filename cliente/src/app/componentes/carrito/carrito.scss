@@ -1,0 +1,16 @@
+.lista-carrito {
+  display: grid;
+  gap: 1rem;
+}
+
+.lista-carrito .tarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.lista-carrito .precio {
+  margin-top: 0.5rem;
+}

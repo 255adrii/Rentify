@@ -19,27 +19,37 @@ export function buscar(id) {
 }
 
 export function hayCruce(viviendaId, entrada, salida, idActual) {
-  return bd.prepare(`
+  return bd
+    .prepare(
+      `
     SELECT id FROM alquileres
     WHERE viviendaId = ? AND entrada < ? AND salida > ? AND id != ?
-  `).get(viviendaId, salida, entrada, idActual);
+  `,
+    )
+    .get(viviendaId, salida, entrada, idActual);
 }
 
 export function crear(datos, precio) {
   const { usuarioId, viviendaId, entrada, salida } = datos;
-  const fila = bd.prepare(`
+  const fila = bd
+    .prepare(
+      `
     INSERT INTO alquileres (usuarioId, viviendaId, entrada, salida, precioPorNoche)
     VALUES (?, ?, ?, ?, ?)
-  `).run(usuarioId, viviendaId, entrada, salida, precio);
+  `,
+    )
+    .run(usuarioId, viviendaId, entrada, salida, precio);
   return buscar(fila.lastInsertRowid);
 }
 
 export function editar(id, datos, precio) {
   const { usuarioId, viviendaId, entrada, salida } = datos;
-  bd.prepare(`
+  bd.prepare(
+    `
     UPDATE alquileres SET usuarioId = ?, viviendaId = ?, entrada = ?, salida = ?, precioPorNoche = ?
     WHERE id = ?
-  `).run(usuarioId, viviendaId, entrada, salida, precio, id);
+  `,
+  ).run(usuarioId, viviendaId, entrada, salida, precio, id);
   return buscar(id);
 }
 

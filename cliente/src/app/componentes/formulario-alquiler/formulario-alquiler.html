@@ -17,7 +17,9 @@
         <select formControlName="viviendaId">
           <option [ngValue]="0">Selecciona una vivienda</option>
           @for (casa of viviendas(); track casa.id) {
-            <option [ngValue]="casa.id">{{ casa.titulo }} · {{ casa.precioPorNoche }} €/noche</option>
+            <option [ngValue]="casa.id">
+              {{ casa.titulo }} · {{ casa.precioPorNoche }} €/noche
+            </option>
           }
         </select>
       </label>

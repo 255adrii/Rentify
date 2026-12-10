@@ -3,9 +3,17 @@ import * as usuarios from '../datos/usuarios.js';
 import * as viviendas from '../datos/viviendas.js';
 import { ErrorApi, exigirRegistro } from '../http.js';
 
-export const listar = alquileres.listar;
+export function listar(req, res) {
+  const filtro = req.query.usuarioId;
+  const usuarioId = Array.isArray(filtro) ? filtro[0] : filtro;
+  res.json(alquileres.listar(usuarioId ?? null));
+}
 
-export function obtener(id) {
+export function obtener(req, res) {
+  res.json(buscarRegistro(Number(req.params.id)));
+}
+
+function buscarRegistro(id) {
   return exigirRegistro(alquileres.buscar(id), 'Alquiler no encontrado.');
 }
 
@@ -23,7 +31,10 @@ function comprobarReserva(datos, idActual = 0) {
   exigirRegistro(usuarios.buscar(usuarioId), 'Usuario no encontrado.');
   const vivienda = exigirRegistro(viviendas.buscar(viviendaId), 'Vivienda no encontrada.');
   if (!fechaValida(entrada) || !fechaValida(salida) || entrada >= salida) {
-    throw new ErrorApi(400, 'La salida debe ser posterior a la entrada y ambas fechas deben existir.');
+    throw new ErrorApi(
+      400,
+      'La salida debe ser posterior a la entrada y ambas fechas deben existir.',
+    );
   }
   if (alquileres.hayCruce(viviendaId, entrada, salida, idActual)) {
     throw new ErrorApi(409, 'La vivienda ya está alquilada durante esas fechas.');
@@ -31,20 +42,26 @@ function comprobarReserva(datos, idActual = 0) {
   return vivienda;
 }
 
-export function crear(datos) {
+export function crear(req, res) {
+  const datos = req.body;
   const vivienda = comprobarReserva(datos);
-  return alquileres.crear(datos, vivienda.precioPorNoche);
+  res.status(201).json(alquileres.crear(datos, vivienda.precioPorNoche));
 }
 
-export function editar(id, datos) {
-  const reserva = obtener(id);
+export function editar(req, res) {
+  const id = Number(req.params.id);
+  const datos = req.body;
+  const reserva = buscarRegistro(id);
   const vivienda = comprobarReserva(datos, id);
   // Si solo cambian las fechas, se mantiene el precio que se contrató.
-  const precio = vivienda.id === reserva.viviendaId ? reserva.precioPorNoche : vivienda.precioPorNoche;
-  return alquileres.editar(id, datos, precio);
+  const precio =
+    vivienda.id === reserva.viviendaId ? reserva.precioPorNoche : vivienda.precioPorNoche;
+  res.json(alquileres.editar(id, datos, precio));
 }
 
-export function eliminar(id) {
-  obtener(id);
+export function eliminar(req, res) {
+  const id = Number(req.params.id);
+  buscarRegistro(id);
   alquileres.eliminar(id);
+  res.status(204).end();
 }
