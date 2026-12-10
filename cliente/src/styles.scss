@@ -1,1 +1,388 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Cambiar la paleta aquí actualiza las pantallas que usan estas variables. */
+:root {
+  --papel: #faf9f6;
+  --tinta: #223b33;
+  --secundario: #515f57;
+  --terracota: #a4432d;
+  --terracota-oscuro: #80331f;
+  --salvia: #eaf0e8;
+  --borde: #d3d9d1;
+  --serif: 'Baskervville', 'Baskerville Old Face', Georgia, serif;
+  --sans: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 1rem/1.5 var(--sans);
+}
+
+h2, h3, p {
+  margin: 0;
+}
+
+h2, h3 {
+  font-family: var(--serif);
+  font-weight: normal;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin-bottom: 1.4rem;
+  font-size: 3.2rem;
+}
+
+h3 {
+  font-size: 1.85rem;
+}
+
+a {
+  color: var(--terracota-oscuro);
+  font-weight: 600;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, .tabla-scroll:focus-visible {
+  outline: 3px solid #34715a;
+  outline-offset: 3px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.05rem;
+  border: 1px solid var(--terracota);
+  border-radius: 0.45rem;
+  background: var(--terracota);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover, .boton:hover {
+  background: var(--terracota-oscuro);
+}
+
+button:disabled {
+  border-color: var(--borde);
+  background: #e3e5e0;
+  color: #555d57;
+  cursor: default;
+}
+
+.boton-secundario, .boton-borrar {
+  border-color: var(--borde);
+  background: white;
+  color: var(--tinta);
+}
+
+.boton-secundario:hover {
+  background: var(--salvia);
+}
+
+.boton-borrar {
+  color: #923424;
+}
+
+.boton-borrar:hover {
+  background: #fff1ec;
+}
+
+.menu, .acciones, .titulo-pagina {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.menu {
+  gap: 0.25rem;
+}
+
+.menu a {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.35rem;
+  color: var(--tinta);
+  font-size: 0.93rem;
+  text-decoration: none;
+}
+
+.menu a:hover, .menu .activo {
+  background: var(--salvia);
+  text-decoration: underline;
+}
+
+.menu button {
+  min-height: 2.4rem;
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.titulo-pagina {
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+
+.titulo-pagina h2 {
+  margin: 0;
+}
+
+.panel, .tarjeta, .tabla-scroll {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 0.8rem;
+}
+
+.panel, .tarjeta {
+  padding: 1.6rem;
+}
+
+.ciudad {
+  margin-bottom: 0.45rem;
+  color: var(--secundario);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.precio {
+  color: var(--secundario);
+}
+
+.precio strong {
+  margin-right: 0.2rem;
+  color: var(--tinta);
+  font: normal 2.1rem/1.2 var(--serif);
+}
+
+.acciones {
+  gap: 0.75rem 1.2rem;
+}
+
+.volver {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
+.campo, .filtros label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--tinta);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+input, select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #89978e;
+  border-radius: 0.35rem;
+  background: white;
+  color: var(--tinta);
+  font-weight: normal;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.formulario > button {
+  justify-self: start;
+}
+
+.formulario p, [role='alert'] {
+  color: #8e3223;
+}
+
+[role='alert'], .aviso {
+  padding: 0.85rem 1rem;
+  margin: 1rem 0;
+  border-left: 3px solid var(--terracota);
+  background: #fbefe8;
+}
+
+.aviso {
+  border-color: #69836b;
+  background: var(--salvia);
+}
+
+.formulario input.ng-invalid.ng-touched {
+  border-color: #a43828;
+}
+
+.edicion {
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+/* En pantallas anchas, los campos y las instrucciones de acceso van en dos columnas. */
+.acceso {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  max-width: 56rem;
+  margin: 2rem auto;
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  background: white;
+}
+
+.acceso-intro, .acceso-campos {
+  padding: 3rem;
+}
+
+.acceso-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border-radius: 1rem 0 0 1rem;
+  background: var(--salvia);
+}
+
+.acceso-intro h2 {
+  margin-bottom: 1.2rem;
+}
+
+.acceso-intro p {
+  color: var(--secundario);
+}
+
+.acceso-intro a {
+  margin-top: 0.35rem;
+}
+
+.acceso-campos button {
+  width: 100%;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.65rem;
+  background: var(--salvia);
+}
+
+.enlaces-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.enlaces-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.4rem;
+  border-top: 3px solid var(--terracota);
+  color: var(--tinta);
+}
+
+.enlaces-panel a:hover {
+  background: var(--salvia);
+}
+
+.lista-carrito {
+  display: grid;
+  gap: 1rem;
+}
+
+.lista-carrito .tarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.lista-carrito .precio {
+  margin-top: 0.5rem;
+}
+
+/* En móvil se desplaza únicamente la tabla si sus columnas necesitan más espacio. */
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+th {
+  background: var(--salvia);
+  font-size: 0.9rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td .acciones {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 700px) {
+  h2 {
+    font-size: 2.35rem;
+  }
+
+  .acceso, .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .acceso {
+    margin: 0 auto;
+  }
+
+  .acceso-intro, .acceso-campos, .panel, .tarjeta {
+    padding: 1.25rem;
+  }
+
+  .acceso-intro {
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .menu {
+    gap: 0.1rem;
+  }
+
+  .menu button {
+    margin-left: 0;
+  }
+}

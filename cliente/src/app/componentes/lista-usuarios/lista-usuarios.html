@@ -1,0 +1,36 @@
+<div class="titulo-pagina">
+  <h2>Usuarios</h2>
+  <a class="boton" routerLink="/admin/usuarios/nuevo">Añadir usuario</a>
+</div>
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+<div class="tabla-scroll" role="region" aria-label="Usuarios" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Nombre</th>
+        <th scope="col">Correo</th>
+        <th scope="col">Perfil</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (usuario of usuarios(); track usuario.id) {
+        <tr>
+          <td>{{ usuario.nombre }}</td>
+          <td>{{ usuario.email }}</td>
+          <td>{{ usuario.rol }}</td>
+          <td>
+            <div class="acciones">
+              <a [routerLink]="['/admin/usuarios', usuario.id, 'editar']">Editar</a>
+              @if (usuario.id !== sesion.usuario()?.id) {
+                <button class="boton-borrar" type="button" (click)="eliminar(usuario.id)">Eliminar</button>
+              }
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

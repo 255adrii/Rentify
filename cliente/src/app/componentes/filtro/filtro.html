@@ -1,0 +1,20 @@
+<div class="filtros">
+  <label>
+    Buscar
+    <input
+      type="search"
+      #busqueda
+      (input)="avisar(busqueda.value, orden.value)"
+      placeholder="Buscar por texto"
+    />
+  </label>
+  <label>
+    Ordenar
+    <select #orden (change)="avisar(busqueda.value, orden.value)">
+      <option value="">Orden original</option>
+      @for (opcion of opciones; track opcion.valor) {
+        <option [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+      }
+    </select>
+  </label>
+</div>

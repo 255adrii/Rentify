@@ -1,0 +1,47 @@
+<div class="titulo-pagina">
+  <h2>{{ sesion.esAdmin() ? 'Todos los alquileres' : 'Mis alquileres' }}</h2>
+  <a class="boton" routerLink="/alquileres/nuevo">Añadir alquiler</a>
+</div>
+<app-filtro [opciones]="opciones" (cambio)="criterios.set($event)" />
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+@if (alquileres() === null && !error()) {
+  <p class="aviso">Cargando alquileres…</p>
+} @else if (alquileres() !== null) {
+  <div class="tabla-scroll" role="region" aria-label="Alquileres" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Vivienda</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Entrada</th>
+          <th scope="col">Salida</th>
+          <th scope="col">Total</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of visibles(); track a.id) {
+          <tr>
+            <td>{{ a.vivienda }}</td>
+            <td>{{ a.cliente }}</td>
+            <td>{{ a.entrada }}</td>
+            <td>{{ a.salida }}</td>
+            <td>{{ a.total }} €</td>
+            <td>
+              <div class="acciones">
+                <a [routerLink]="['/alquileres', a.id, 'editar']">Editar</a>
+                <button class="boton-borrar" (click)="eliminar(a.id)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">No hay alquileres que coincidan.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

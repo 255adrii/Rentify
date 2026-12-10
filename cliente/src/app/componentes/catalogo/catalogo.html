@@ -1,4 +1,20 @@
-<a routerLink="/viviendas/nueva">Añadir vivienda</a>
-@for (vivienda of viviendas; track vivienda.id) {
-  <app-ficha-vivienda [vivienda]="vivienda"></app-ficha-vivienda>
+<div class="titulo-pagina">
+  <h2>Catálogo de viviendas</h2>
+  @if (sesion.esAdmin()) {
+    <a class="boton" routerLink="/viviendas/nueva">Añadir vivienda</a>
+  }
+</div>
+<app-filtro [opciones]="opciones" (cambio)="criterios.set($event)" />
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (viviendas() === null) {
+  <p class="aviso">Cargando viviendas…</p>
+} @else {
+  <div class="viviendas">
+    @for (vivienda of visibles(); track vivienda.id) {
+      <app-ficha-vivienda [vivienda]="vivienda" />
+    } @empty {
+      <p class="aviso">No hay viviendas que coincidan.</p>
+    }
+  </div>
 }

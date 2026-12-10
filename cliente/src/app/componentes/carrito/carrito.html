@@ -1,0 +1,25 @@
+<h2>Mi carrito</h2>
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (seleccionadas(); as casas) {
+  <div class="lista-carrito">
+    @for (casa of casas; track casa.id) {
+      <article class="tarjeta">
+        <div>
+          <p class="ciudad">{{ casa.ciudad }}</p>
+          <h3>{{ casa.titulo }}</h3>
+          <p class="precio"><strong>{{ casa.precioPorNoche }} €</strong> por noche</p>
+        </div>
+        <div class="acciones">
+          <a class="boton" routerLink="/alquileres/nuevo" [queryParams]="{ vivienda: casa.id }">Elegir fechas y contratar</a>
+          <button class="boton-secundario" (click)="carrito.quitar(casa.id)">Quitar del carrito</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="aviso">Tu carrito está vacío.</p>
+    }
+  </div>
+} @else {
+  <p class="aviso">Cargando carrito…</p>
+}
+<a class="volver" routerLink="/">Volver a las viviendas</a>

@@ -1,0 +1,56 @@
+.cabecera {
+  background: white;
+  border-bottom: 1px solid var(--borde);
+}
+
+.barra,
+.contenido {
+  width: 92%;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.barra,
+.identidad {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.barra {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+}
+
+h1 {
+  margin: 0;
+  color: var(--tinta);
+  font: bold italic 2.5rem/1 var(--serif);
+  letter-spacing: -0.07em;
+}
+
+h1 span {
+  color: var(--terracota);
+}
+
+.actividad {
+  border-left: 1px solid var(--borde);
+  padding-left: 1rem;
+  color: var(--secundario);
+  font-size: 0.85rem;
+}
+
+.contenido {
+  padding: 3rem 0 4rem;
+}
+
+@media (max-width: 700px) {
+  .barra {
+    gap: 0.5rem;
+  }
+
+  .contenido {
+    padding-top: 1.5rem;
+  }
+}

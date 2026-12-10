@@ -1,0 +1,35 @@
+<section class="edicion">
+  <h2>{{ titulo }}</h2>
+  @if (listo()) {
+    <form class="panel formulario" [formGroup]="formulario" (ngSubmit)="guardar()">
+      <label class="campo">
+        Nombre
+        <input formControlName="nombre" />
+      </label>
+      <label class="campo">
+        Correo electrónico
+        <input type="email" formControlName="email" />
+      </label>
+      @if (!miPerfil) {
+        <label class="campo">
+          Perfil
+          <select formControlName="rol">
+            <option value="normal">Normal</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </label>
+      }
+      @if (id === null) {
+        <label class="campo">
+          Contraseña (mínimo 6 caracteres)
+          <input type="password" formControlName="clave" autocomplete="new-password" />
+        </label>
+      }
+      <button [disabled]="formulario.invalid || enviando()">Guardar</button>
+    </form>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  <a class="volver" [routerLink]="miPerfil ? '/dashboard' : '/admin/usuarios'">Volver</a>
+</section>

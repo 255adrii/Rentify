@@ -1,5 +1,7 @@
 # Cliente
 
+La puesta en marcha de Rentify, la cuenta de demostración y el recorrido por el código están en el [manual de la primera entrega](../README.md).
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
 
 ## Development server

@@ -1,0 +1,36 @@
+<section class="acceso">
+  <div class="acceso-intro">
+    <h2>Crear una cuenta</h2>
+    <p>¿Ya tienes una cuenta?</p>
+    <a routerLink="/login">Volver al login</a>
+  </div>
+  <div class="acceso-campos">
+    <form class="formulario" [formGroup]="formulario" (ngSubmit)="registrar()">
+      <label class="campo">
+        Nombre
+        <input formControlName="nombre" autocomplete="name" />
+      </label>
+      @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+        <p>Escribe tu nombre.</p>
+      }
+      <label class="campo">
+        Correo electrónico
+        <input type="email" formControlName="email" autocomplete="email" />
+      </label>
+      @if (formulario.controls.email.touched && formulario.controls.email.invalid) {
+        <p>Introduce un correo válido con su dominio.</p>
+      }
+      <label class="campo">
+        Contraseña
+        <input type="password" formControlName="clave" autocomplete="new-password" />
+      </label>
+      @if (formulario.controls.clave.touched && formulario.controls.clave.invalid) {
+        <p>Usa al menos 6 caracteres.</p>
+      }
+      <button [disabled]="enviando()">Registrarme</button>
+    </form>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+  </div>
+</section>

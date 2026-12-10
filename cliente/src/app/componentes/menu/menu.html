@@ -1,0 +1,13 @@
+@if (sesion.usuario()) {
+  <nav class="menu" aria-label="Menú principal">
+    <a routerLink="/dashboard" routerLinkActive="activo" ariaCurrentWhenActive="page">Inicio</a>
+    <a routerLink="/" routerLinkActive="activo" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Viviendas</a>
+    <a routerLink="/alquileres" routerLinkActive="activo" ariaCurrentWhenActive="page">Alquileres</a>
+    <a routerLink="/carrito" routerLinkActive="activo" ariaCurrentWhenActive="page">Carrito ({{ carrito.cantidad() }})</a>
+    <a routerLink="/perfil" routerLinkActive="activo" ariaCurrentWhenActive="page">Mi perfil</a>
+    @if (sesion.esAdmin()) {
+      <a routerLink="/admin" routerLinkActive="activo" ariaCurrentWhenActive="page">Administración</a>
+    }
+    <button class="boton-secundario" type="button" (click)="salir()">Cerrar sesión</button>
+  </nav>
+}

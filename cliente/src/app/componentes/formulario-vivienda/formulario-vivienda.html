@@ -1,14 +1,24 @@
-<h2>{{ idEdicion === null ? 'Añadir vivienda' : 'Editar vivienda' }}</h2>
-
-<form [formGroup]="formulario" (ngSubmit)="guardar()">
-  <label for="titulo">Título</label>
-  <input id="titulo" type="text" formControlName="titulo">
-
-  <label for="ciudad">Ciudad</label>
-  <input id="ciudad" type="text" formControlName="ciudad">
-
-  <label for="precio">Precio por noche</label>
-  <input id="precio" type="number" step="0.01" formControlName="precioPorNoche">
-
-  <button type="submit" [disabled]="formulario.invalid">Guardar</button>
-</form>
+<section class="edicion">
+  <h2>{{ idEdicion === null ? 'Añadir vivienda' : 'Editar vivienda' }}</h2>
+  @if (listo()) {
+    <form class="panel formulario" [formGroup]="formulario" (ngSubmit)="guardar()">
+      <label class="campo">
+        Título
+        <input formControlName="titulo" />
+      </label>
+      <label class="campo">
+        Ciudad
+        <input formControlName="ciudad" />
+      </label>
+      <label class="campo">
+        Precio por noche (€)
+        <input type="number" step="0.01" min="0.01" formControlName="precioPorNoche" />
+      </label>
+      <button [disabled]="formulario.invalid || enviando()">Guardar</button>
+    </form>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  <a class="volver" routerLink="/">Volver al catálogo</a>
+</section>

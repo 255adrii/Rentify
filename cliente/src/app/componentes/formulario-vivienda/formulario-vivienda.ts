@@ -1,74 +1,60 @@
-import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
-import { VIVIENDAS } from '../../datos/viviendas';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ViviendasService } from '../../servicios/viviendas';
+import { mensajeError } from '../../servicios/mensaje-error';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-formulario-vivienda',
   styleUrl: './formulario-vivienda.scss',
   templateUrl: './formulario-vivienda.html',
 })
 export class FormularioVivienda {
-
+  private servicio = inject(ViviendasService);
   private router = inject(Router);
-  private ruta = inject(ActivatedRoute);
+  idEdicion = inject(ActivatedRoute).snapshot.paramMap.get('id');
+  listo = signal(this.idEdicion === null);
+  enviando = signal(false);
+  error = signal('');
+  formulario = inject(FormBuilder).nonNullable.group({
+    titulo: ['', [Validators.required, Validators.pattern(/\S/)]],
+    ciudad: ['', [Validators.required, Validators.pattern(/\S/)]],
+    precioPorNoche: [0, [Validators.required, Validators.min(0.01)]],
+  });
 
-  idEdicion = this.ruta.snapshot.paramMap.get('id');
-
-  viviendaAEditar = this.idEdicion === null
-    ? undefined
-    : VIVIENDAS.find(vivienda => vivienda.id === Number(this.idEdicion));
-
-  formulario = new FormGroup({
-    titulo: new FormControl('', Validators.required),
-    ciudad: new FormControl('', Validators.required),
-    precioPorNoche: new FormControl<number | null>(null, [
-    Validators.required,
-    Validators.min(0.01)
-    ])
-  })
-
-  ngOnInit(): void {
-    if (this.viviendaAEditar) {
-      this.formulario.patchValue({
-        titulo: this.viviendaAEditar.titulo,
-        ciudad: this.viviendaAEditar.ciudad,
-        precioPorNoche: this.viviendaAEditar.precioPorNoche,
+  ngOnInit() {
+    if (this.idEdicion !== null) {
+      this.servicio.obtener(Number(this.idEdicion)).subscribe({
+        next: (casa) => {
+          this.formulario.patchValue(casa);
+          this.listo.set(true);
+        },
+        error: (fallo) => this.error.set(mensajeError(fallo)),
       });
     }
   }
 
-  guardar(): void {
-    if (this.formulario.invalid) {
-      return;
-    }
-
-    const {titulo, ciudad, precioPorNoche} = this.formulario.getRawValue();     //recoge el objeto del formulario
-
-    if(titulo === null || ciudad === null || precioPorNoche === null){
-      return
-    }
-
-    if (this.idEdicion !== null) {
-      if (!this.viviendaAEditar) {
-        return;
-      }
-
-      this.viviendaAEditar.titulo = titulo;
-      this.viviendaAEditar.ciudad = ciudad;
-      this.viviendaAEditar.precioPorNoche = precioPorNoche;
-
-      this.router.navigate(['/']);
-      return;
-  }
-
-    const ids = VIVIENDAS.map(vivienda => vivienda.id);       //array de ids de viviendas
-    const id = Math.max(0, ...ids) + 1;             // la nueva vivienda sera la mas grande de los ids de vivienda mas 1
-
-    VIVIENDAS.push({ id, titulo, ciudad, precioPorNoche });       // añade la vivienda al array 
-
-    this.router.navigate(['/']);          //lleva a la ruta / donde se encuentra el catalogo
-
+  guardar() {
+    if (!this.listo() || this.formulario.invalid || this.enviando()) return;
+    const datos = this.formulario.getRawValue(); //recoge el objeto del formulario
+    /* En la primera versión, el alta se hacía en memoria:
+       const ids = VIVIENDAS.map(vivienda => vivienda.id); //array de ids de viviendas
+       const id = Math.max(0, ...ids) + 1; // la nueva vivienda sera la mas grande de los ids de vivienda mas 1
+       VIVIENDAS.push({ id, titulo, ciudad, precioPorNoche }); // añade la vivienda al array
+       Ahora el servicio envía los datos a la API y SQLite asigna el id.
+    */
+    const peticion =
+      this.idEdicion === null
+        ? this.servicio.crear(datos)
+        : this.servicio.editar(Number(this.idEdicion), datos);
+    this.enviando.set(true);
+    peticion.subscribe({
+      next: () => this.router.navigate(['/']), //lleva a la ruta / donde se encuentra el catalogo
+      error: (fallo) => {
+        this.enviando.set(false);
+        this.error.set(mensajeError(fallo));
+      },
+    });
   }
 }

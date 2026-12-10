@@ -1,6 +1,7 @@
-import { Component, Input } from '@angular/core';
-import { Vivienda } from '../../modelos/vivienda';
+import { Component, inject, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Vivienda } from '../../modelos/vivienda';
+import { CarritoService } from '../../servicios/carrito';
 
 @Component({
   imports: [RouterLink],
@@ -10,4 +11,5 @@ import { RouterLink } from '@angular/router';
 })
 export class FichaVivienda {
   @Input({ required: true }) vivienda!: Vivienda;
+  carrito = inject(CarritoService);
 }

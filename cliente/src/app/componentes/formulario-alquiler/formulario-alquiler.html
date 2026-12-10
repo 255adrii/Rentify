@@ -1,0 +1,41 @@
+<section class="edicion">
+  <h2>{{ idEdicion === null ? 'Añadir alquiler' : 'Editar alquiler' }}</h2>
+  @if (listo() && viviendas() && usuarios()) {
+    <form class="panel formulario" [formGroup]="formulario" (ngSubmit)="guardar()">
+      @if (sesion.esAdmin()) {
+        <label class="campo">
+          Cliente
+          <select formControlName="usuarioId">
+            @for (usuario of usuarios(); track usuario.id) {
+              <option [ngValue]="usuario.id">{{ usuario.nombre }} ({{ usuario.email }})</option>
+            }
+          </select>
+        </label>
+      }
+      <label class="campo">
+        Vivienda
+        <select formControlName="viviendaId">
+          <option [ngValue]="0">Selecciona una vivienda</option>
+          @for (casa of viviendas(); track casa.id) {
+            <option [ngValue]="casa.id">{{ casa.titulo }} · {{ casa.precioPorNoche }} €/noche</option>
+          }
+        </select>
+      </label>
+      <label class="campo">
+        Entrada
+        <input type="date" formControlName="entrada" />
+      </label>
+      <label class="campo">
+        Salida
+        <input type="date" formControlName="salida" />
+      </label>
+      <button [disabled]="formulario.invalid || enviando()">Guardar alquiler</button>
+    </form>
+  } @else if (!error()) {
+    <p class="aviso">Cargando formulario…</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  <a class="volver" routerLink="/alquileres">Volver a los alquileres</a>
+</section>

@@ -1,10 +1,19 @@
-@if (vivienda) {
-  <h2>{{ vivienda.titulo }}</h2>
-  <p>{{ vivienda.ciudad }}</p>
-  <p>{{ vivienda.precioPorNoche }} € por noche</p>
-  <a [routerLink]="['/viviendas', vivienda.id, 'editar']">Editar vivienda</a>
-} @else {
-  <p>Vivienda no encontrada.</p>
+@if (vivienda(); as casa) {
+  <article class="panel detalle">
+    <p class="ciudad">{{ casa.ciudad }}</p>
+    <h2>{{ casa.titulo }}</h2>
+    <p class="precio"><strong>{{ casa.precioPorNoche }} €</strong> por noche</p>
+    @if (sesion.esAdmin()) {
+      <div class="acciones">
+        <a class="boton" [routerLink]="['/viviendas', casa.id, 'editar']">Editar vivienda</a>
+        <button class="boton-borrar" type="button" (click)="eliminar(casa.id)">Eliminar vivienda</button>
+      </div>
+    }
+  </article>
+} @else if (!error()) {
+  <p class="aviso">Cargando vivienda…</p>
 }
-
-<a routerLink="/">Volver al catálogo</a>
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+<a class="volver" routerLink="/">Volver al catálogo</a>
