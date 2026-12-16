@@ -9,8 +9,11 @@ export class AlquileresService {
   private url = '/api/alquileres';
 
   listar(usuarioId?: number): Observable<Alquiler[]> {
-    const url = usuarioId === undefined ? this.url : this.url + '?usuarioId=' + usuarioId;
-    return this.http.get<Alquiler[]>(url);
+    if (usuarioId === undefined) {
+      return this.http.get<Alquiler[]>(this.url);
+    }
+
+    return this.http.get<Alquiler[]>(this.url, { params: { usuarioId } });
   }
 
   obtener(id: number): Observable<Alquiler> {

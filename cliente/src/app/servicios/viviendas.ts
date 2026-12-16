@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Vivienda } from '../modelos/vivienda';
+import { DatosVivienda, Vivienda } from '../modelos/vivienda';
 
 @Injectable({ providedIn: 'root' })
 export class ViviendasService {
@@ -16,11 +16,11 @@ export class ViviendasService {
     return this.http.get<Vivienda>(this.url + '/' + id);
   }
 
-  crear(datos: Omit<Vivienda, 'id'>): Observable<Vivienda> {
+  crear(datos: DatosVivienda): Observable<Vivienda> {
     return this.http.post<Vivienda>(this.url, datos);
   }
 
-  editar(id: number, datos: Omit<Vivienda, 'id'>): Observable<Vivienda> {
+  editar(id: number, datos: DatosVivienda): Observable<Vivienda> {
     return this.http.put<Vivienda>(this.url + '/' + id, datos);
   }
 

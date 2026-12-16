@@ -1,0 +1,3 @@
+@if (sesion.usuario() && (!soloAdmin || sesion.esAdmin())) {
+  <router-outlet />
+}

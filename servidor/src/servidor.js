@@ -8,12 +8,7 @@ import { ErrorApi } from './http.js';
 const app = express();
 app.enable('strict routing');
 app.enable('case sensitive routing');
-app.use(
-  express.json({
-    limit: '32kb',
-    type: (req) => req.method === 'POST' || req.method === 'PUT',
-  }),
-);
+app.use(express.json({ limit: '32kb' }));
 
 app.use((req, res, next) => {
   if ((req.method === 'POST' || req.method === 'PUT') && (!req.body || Array.isArray(req.body))) {

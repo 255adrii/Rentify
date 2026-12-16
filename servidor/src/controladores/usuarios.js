@@ -30,7 +30,7 @@ function comprobarRol(rol) {
 }
 
 function crearCuenta(datos) {
-  const rol = datos.rol === undefined ? 'normal' : datos.rol;
+  const { rol = 'normal' } = datos;
   const { nombre, email } = datosPersonales(datos);
   comprobarRol(rol);
   if (typeof datos.clave !== 'string' || datos.clave.length < 6) {
@@ -46,7 +46,9 @@ export function login(req, res) {
   if (!usuario || typeof datos.clave !== 'string' || !coincideClave(datos.clave, usuario.clave)) {
     throw new ErrorApi(401, 'El correo o la contraseña son incorrectos.');
   }
-  res.json(buscarRegistro(usuario.id));
+  // El cliente solo necesita los datos del perfil.
+  const { id, nombre, rol } = usuario;
+  res.json({ id, nombre, email: usuario.email, rol });
 }
 
 function conservarAdministrador(usuario) {

@@ -13,6 +13,7 @@ export interface Criterios {
 export class Filtro {
   @Input({ required: true }) opciones: { valor: string; etiqueta: string }[] = [];
   @Output() cambio = new EventEmitter<Criterios>();
+
   avisar(texto: string, orden: string) {
     this.cambio.emit({ texto: texto.trim().toLowerCase(), orden });
   }

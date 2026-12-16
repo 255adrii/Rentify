@@ -28,16 +28,18 @@ describe('Navegación de Rentify', () => {
     TestBed.inject(HttpTestingController).expectNone('/api/viviendas/1');
 
     await router.navigateByUrl('/admin');
+    await vista.whenStable();
     expect(router.url).toBe('/login');
   });
 
   it('abre el login si los datos guardados de sesión y carrito están dañados', async () => {
     sessionStorage.setItem('rentify.usuario', '{');
     sessionStorage.setItem('rentify.carrito', '[');
-    TestBed.createComponent(App);
+    const vista = TestBed.createComponent(App);
 
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/dashboard');
+    await vista.whenStable();
 
     expect(router.url).toBe('/login');
     expect(TestBed.inject(CarritoService).cantidad()).toBe(0);
@@ -87,6 +89,7 @@ describe('Navegación de Rentify', () => {
     expect(vista.nativeElement.querySelector('nav a[href="/admin"]')).toBeNull();
 
     await router.navigateByUrl('/viviendas/1/editar');
+    await vista.whenStable();
     expect(router.url).toBe('/dashboard');
     TestBed.inject(HttpTestingController).expectNone('/api/viviendas/1');
 
@@ -167,6 +170,8 @@ describe('Navegación de Rentify', () => {
     expect(peticion.request.body.titulo).toBe('Segunda vivienda');
     peticion.flush({ id: 2, ...peticion.request.body });
     await vista.whenStable();
+    expect(router.url).toBe('/');
+    expect(vista.nativeElement.querySelector('app-catalogo')).toBeTruthy();
     http.expectOne({ method: 'GET', url: '/api/viviendas' }).flush([]);
     http.verify();
   });

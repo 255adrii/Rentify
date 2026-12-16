@@ -54,8 +54,10 @@ export function editar(req, res) {
   const reserva = buscarRegistro(id);
   const vivienda = comprobarReserva(datos, id);
   // Si solo cambian las fechas, se mantiene el precio que se contrató.
-  const precio =
-    vivienda.id === reserva.viviendaId ? reserva.precioPorNoche : vivienda.precioPorNoche;
+  let precio = reserva.precioPorNoche;
+  if (vivienda.id !== reserva.viviendaId) {
+    precio = vivienda.precioPorNoche;
+  }
   res.json(alquileres.editar(id, datos, precio));
 }
 

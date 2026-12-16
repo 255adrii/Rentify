@@ -22,17 +22,17 @@
         </tr>
       </thead>
       <tbody>
-        @for (a of visibles(); track a.id) {
+        @for (alquiler of visibles(); track alquiler.id) {
           <tr>
-            <td>{{ a.vivienda }}</td>
-            <td>{{ a.cliente }}</td>
-            <td>{{ a.entrada }}</td>
-            <td>{{ a.salida }}</td>
-            <td>{{ a.total }} €</td>
+            <td>{{ alquiler.vivienda }}</td>
+            <td>{{ alquiler.cliente }}</td>
+            <td>{{ alquiler.entrada }}</td>
+            <td>{{ alquiler.salida }}</td>
+            <td>{{ alquiler.total }} €</td>
             <td>
               <div class="acciones">
-                <a [routerLink]="['/alquileres', a.id, 'editar']">Editar</a>
-                <button class="boton-borrar" (click)="eliminar(a.id)">Eliminar</button>
+                <a [routerLink]="['/alquileres', alquiler.id, 'editar']">Editar</a>
+                <button class="boton-borrar" (click)="eliminar(alquiler.id)">Eliminar</button>
               </div>
             </td>
           </tr>

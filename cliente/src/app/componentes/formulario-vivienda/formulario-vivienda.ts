@@ -32,18 +32,18 @@ export class FormularioVivienda {
     this.idEdicion = id;
     this.error.set('');
     this.listo.set(id === null);
-    if (id !== null) {
-      this.servicio.obtener(Number(id)).subscribe({
-        next: (casa) => {
-          if (id !== this.idEdicion) return;
-          this.formulario.patchValue(casa);
-          this.listo.set(true);
-        },
-        error: (fallo) => {
-          if (id === this.idEdicion) this.error.set(mensajeError(fallo));
-        },
-      });
-    }
+    if (id === null) return;
+
+    this.servicio.obtener(Number(id)).subscribe({
+      next: (vivienda) => {
+        if (id !== this.idEdicion) return;
+        this.formulario.patchValue(vivienda);
+        this.listo.set(true);
+      },
+      error: (fallo) => {
+        if (id === this.idEdicion) this.error.set(mensajeError(fallo));
+      },
+    });
   }
 
   guardar() {

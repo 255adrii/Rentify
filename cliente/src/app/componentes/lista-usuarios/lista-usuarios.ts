@@ -28,7 +28,7 @@ export class ListaUsuarios {
     if (!window.confirm('¿Quieres eliminar este usuario?')) return;
     this.servicio.eliminar(id).subscribe({
       next: () => {
-        this.usuarios.update((lista) => lista.filter((u) => u.id !== id));
+        this.usuarios.update((lista) => lista.filter((usuario) => usuario.id !== id));
         this.error.set('');
       },
       error: (fallo) => this.error.set(mensajeError(fallo)),

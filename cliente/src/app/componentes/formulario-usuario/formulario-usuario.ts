@@ -84,8 +84,11 @@ export class FormularioUsuario {
     this.enviarDatos().subscribe({
       next: (usuario) => {
         if (usuario.id === this.sesion.usuario()?.id) this.sesion.guardar(usuario);
-        const destino = this.miPerfil || !this.sesion.esAdmin() ? '/dashboard' : '/admin/usuarios';
-        this.router.navigate([destino]);
+        if (this.miPerfil || !this.sesion.esAdmin()) {
+          this.router.navigate(['/dashboard']);
+        } else {
+          this.router.navigate(['/admin/usuarios']);
+        }
       },
       error: (fallo) => {
         this.enviando.set(false);

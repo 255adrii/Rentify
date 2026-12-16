@@ -24,7 +24,8 @@ export class Carrito {
     this.servicio.listar().subscribe({
       next: (lista) => {
         this.viviendas.set(lista);
-        this.carrito.conservarExistentes(lista.map((v) => v.id));
+        const idsDisponibles = lista.map((vivienda) => vivienda.id);
+        this.carrito.conservarExistentes(idsDisponibles);
       },
       error: (fallo) => this.error.set(mensajeError(fallo)),
     });

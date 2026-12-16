@@ -18,8 +18,8 @@ import { mensajeError } from '../../servicios/mensaje-error';
 })
 export class FormularioAlquiler {
   private alquileres = inject(AlquileresService);
-  private casas = inject(ViviendasService);
-  private cuentas = inject(UsuariosService);
+  private servicioViviendas = inject(ViviendasService);
+  private servicioUsuarios = inject(UsuariosService);
   private carrito = inject(CarritoService);
   private ruta = inject(ActivatedRoute);
   private router = inject(Router);
@@ -40,19 +40,23 @@ export class FormularioAlquiler {
   ngOnInit() {
     const usuario = this.sesion.usuario();
     if (!usuario) return;
-    this.cargarViviendas();
-    if (this.sesion.esAdmin()) {
-      this.cuentas.listar().subscribe({
-        next: (usuarios) => this.usuarios.set(usuarios),
-        error: (fallo) => this.error.set(mensajeError(fallo)),
-      });
-    } else {
-      this.usuarios.set([usuario]);
-    }
-
     this.formulario.controls.usuarioId.setValue(usuario.id);
+    this.cargarViviendas();
+    this.cargarClientes(usuario);
     this.ruta.paramMap.subscribe((params) => this.cargarAlquiler(params.get('id'), usuario.id));
     this.ruta.queryParamMap.subscribe(() => this.seleccionarViviendaDelCarrito());
+  }
+
+  private cargarClientes(usuario: Usuario) {
+    if (!this.sesion.esAdmin()) {
+      this.usuarios.set([usuario]);
+      return;
+    }
+
+    this.servicioUsuarios.listar().subscribe({
+      next: (usuarios) => this.usuarios.set(usuarios),
+      error: (fallo) => this.error.set(mensajeError(fallo)),
+    });
   }
 
   private cargarAlquiler(id: string | null, usuarioId: number) {
@@ -78,7 +82,7 @@ export class FormularioAlquiler {
   }
 
   private cargarViviendas() {
-    this.casas.listar().subscribe({
+    this.servicioViviendas.listar().subscribe({
       next: (viviendas) => {
         this.viviendas.set(viviendas);
         this.seleccionarViviendaDelCarrito();
@@ -90,7 +94,7 @@ export class FormularioAlquiler {
   private seleccionarViviendaDelCarrito() {
     if (this.idEdicion !== null) return;
     const id = Number(this.ruta.snapshot.queryParamMap.get('vivienda'));
-    const vivienda = this.viviendas()?.find((casa) => casa.id === id);
+    const vivienda = this.viviendas()?.find((vivienda) => vivienda.id === id);
     this.formulario.controls.viviendaId.setValue(vivienda?.id ?? 0);
   }
 
@@ -101,14 +105,14 @@ export class FormularioAlquiler {
       this.error.set('La salida debe ser posterior a la entrada.');
       return;
     }
-    const peticion =
-      this.idEdicion === null
-        ? this.alquileres.crear(datos)
-        : this.alquileres.editar(Number(this.idEdicion), datos);
+    const nuevo = this.idEdicion === null;
+    const peticion = nuevo
+      ? this.alquileres.crear(datos)
+      : this.alquileres.editar(Number(this.idEdicion), datos);
     this.enviando.set(true);
     peticion.subscribe({
       next: (alquiler) => {
-        if (this.idEdicion === null && alquiler.usuarioId === this.sesion.usuario()?.id) {
+        if (nuevo && alquiler.usuarioId === this.sesion.usuario()?.id) {
           this.carrito.quitar(alquiler.viviendaId);
         }
         this.router.navigate(['/alquileres']);

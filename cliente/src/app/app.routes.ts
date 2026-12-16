@@ -11,48 +11,40 @@ import { ListaAlquileres } from './componentes/lista-alquileres/lista-alquileres
 import { ListaUsuarios } from './componentes/lista-usuarios/lista-usuarios';
 import { Login } from './componentes/login/login';
 import { Registro } from './componentes/registro/registro';
-import { requiereAdministrador, requiereSesion } from './guards/acceso';
+import { Acceso } from './componentes/acceso/acceso';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'registro', component: Registro },
-  { path: '', pathMatch: 'full', component: Catalogo, canActivate: [requiereSesion] },
-  { path: 'dashboard', component: Dashboard, canActivate: [requiereSesion] },
-  { path: 'perfil', component: FormularioUsuario, canActivate: [requiereSesion], data: { miPerfil: true },},
-  { path: 'carrito', component: Carrito, canActivate: [requiereSesion] },
-  { path: 'alquileres', component: ListaAlquileres, canActivate: [requiereSesion] },
-  { path: 'alquileres/nuevo', component: FormularioAlquiler, canActivate: [requiereSesion] },
+
   {
-    path: 'alquileres/:id/editar',
-    component: FormularioAlquiler,
-    canActivate: [requiereSesion],
-  },
-  {
-    path: 'viviendas/nueva',
-    component: FormularioVivienda,
-    canActivate: [requiereSesion, requiereAdministrador],
-  },
-  {
-    path: 'viviendas/:id/editar',
-    component: FormularioVivienda,
-    canActivate: [requiereSesion, requiereAdministrador],
-  },
-  { path: 'viviendas/:id', component: DetalleVivienda, canActivate: [requiereSesion] },
-  { path: 'admin', component: Administracion, canActivate: [requiereSesion, requiereAdministrador] },
-  {
-    path: 'admin/usuarios',
-    component: ListaUsuarios,
-    canActivate: [requiereSesion, requiereAdministrador],
-  },
-  {
-    path: 'admin/usuarios/nuevo',
-    component: FormularioUsuario,
-    canActivate: [requiereSesion, requiereAdministrador],
-  },
-  {
-    path: 'admin/usuarios/:id/editar',
-    component: FormularioUsuario,
-    canActivate: [requiereSesion, requiereAdministrador],
+    path: '',
+    component: Acceso,
+    children: [
+      { path: '', pathMatch: 'full', component: Catalogo },
+      { path: 'dashboard', component: Dashboard },
+      { path: 'perfil', component: FormularioUsuario, data: { miPerfil: true } },
+      { path: 'carrito', component: Carrito },
+      { path: 'alquileres', component: ListaAlquileres },
+      { path: 'alquileres/nuevo', component: FormularioAlquiler },
+      { path: 'alquileres/:id/editar', component: FormularioAlquiler },
+
+      // Administración va antes del detalle para que "nueva" no se lea como un id.
+      {
+        path: '',
+        component: Acceso,
+        data: { soloAdmin: true },
+        children: [
+          { path: 'viviendas/nueva', component: FormularioVivienda },
+          { path: 'viviendas/:id/editar', component: FormularioVivienda },
+          { path: 'admin', component: Administracion },
+          { path: 'admin/usuarios', component: ListaUsuarios },
+          { path: 'admin/usuarios/nuevo', component: FormularioUsuario },
+          { path: 'admin/usuarios/:id/editar', component: FormularioUsuario },
+        ],
+      },
+      { path: 'viviendas/:id', component: DetalleVivienda },
+    ],
   },
   { path: '**', redirectTo: '' },
 ];

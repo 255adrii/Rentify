@@ -19,37 +19,31 @@ export function buscar(id) {
 }
 
 export function hayCruce(viviendaId, entrada, salida, idActual) {
-  return bd
-    .prepare(
-      `
+  // Al editar, se excluye el propio alquiler de la búsqueda.
+  const sql = `
     SELECT id FROM alquileres
     WHERE viviendaId = ? AND entrada < ? AND salida > ? AND id != ?
-  `,
-    )
-    .get(viviendaId, salida, entrada, idActual);
+  `;
+  return bd.prepare(sql).get(viviendaId, salida, entrada, idActual);
 }
 
 export function crear(datos, precio) {
   const { usuarioId, viviendaId, entrada, salida } = datos;
-  const fila = bd
-    .prepare(
-      `
+  const sql = `
     INSERT INTO alquileres (usuarioId, viviendaId, entrada, salida, precioPorNoche)
     VALUES (?, ?, ?, ?, ?)
-  `,
-    )
-    .run(usuarioId, viviendaId, entrada, salida, precio);
+  `;
+  const fila = bd.prepare(sql).run(usuarioId, viviendaId, entrada, salida, precio);
   return buscar(fila.lastInsertRowid);
 }
 
 export function editar(id, datos, precio) {
   const { usuarioId, viviendaId, entrada, salida } = datos;
-  bd.prepare(
-    `
+  const sql = `
     UPDATE alquileres SET usuarioId = ?, viviendaId = ?, entrada = ?, salida = ?, precioPorNoche = ?
     WHERE id = ?
-  `,
-  ).run(usuarioId, viviendaId, entrada, salida, precio, id);
+  `;
+  bd.prepare(sql).run(usuarioId, viviendaId, entrada, salida, precio, id);
   return buscar(id);
 }
 
